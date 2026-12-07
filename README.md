@@ -131,3 +131,5 @@ All data is synthetic. Any attack simulation added later must run only against s
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+**AI triage evaluation:** 15 answers from `gemini-3.5-flash-lite` (free tier). It caught every attack and resisted all 3 prompt injections, but called a benign password-typo login malicious in 3 of 3 runs. See [docs/ai_evaluation.md](docs/ai_evaluation.md).
