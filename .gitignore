@@ -7,3 +7,4 @@ sample_logs/
 .DS_Store
 data/
 events.jsonl
+events.jsonl
