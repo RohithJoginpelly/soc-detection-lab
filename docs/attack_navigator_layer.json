@@ -19,18 +19,18 @@
   "hideDisabled": false,
   "techniques": [
     {
-      "techniqueID": "T1021.002",
-      "score": 0,
-      "color": "#d1495b",
-      "comment": "Gap | rules: none | Windows Sysmon replay",
-      "enabled": true,
-      "showSubtechniques": false
-    },
-    {
       "techniqueID": "T1003.001",
       "score": 100,
       "color": "#3fa34d",
       "comment": "Detected | rules: Suspicious Process Access To LSASS | Windows Sysmon replay",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1021.002",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: Windows Admin Share Mapped With net use | Windows Sysmon replay",
       "enabled": true,
       "showSubtechniques": false
     },

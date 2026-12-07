@@ -1,0 +1,28 @@
+title: Windows Admin Share Mapped With net use
+id: a61067fc-1de7-4e64-b09e-dab9a279b3cb
+status: experimental
+description: net use connecting to a hidden administrative share such as C$ or ADMIN$, a way to move to another host with stolen credentials. Mapping an ordinary share does not match.
+author: Rohith Joginpelly
+date: 2026-12-07
+tags:
+  - attack.lateral_movement
+  - attack.t1021.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+  selection_use:
+    CommandLine|contains: ' use '
+  selection_admin_share:
+    CommandLine|contains:
+      - '\c$'
+      - '\d$'
+      - '\admin$'
+  condition: selection_image and selection_use and selection_admin_share
+falsepositives:
+  - Administrators and backup or deployment tools that use admin shares
+level: medium

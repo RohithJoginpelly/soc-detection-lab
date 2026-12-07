@@ -94,7 +94,7 @@ python3 windows_scenario.py events.jsonl && python3 sigma_engine.py events.jsonl
 python3 coverage.py     # docs/coverage.md and docs/attack_navigator_layer.json
 ```
 
-Current result: 10 of 11 replayed Windows attack steps detected, 1 deliberate gap (T1021.002), 0 alerts on 71 normal events. These are replayed, synthetic events, not live attacks. Method and limits: [docs/sigma_and_coverage.md](docs/sigma_and_coverage.md). Coverage table: [docs/coverage.md](docs/coverage.md).
+Current result: all 11 replayed Windows attack steps detected (the T1021.002 gap was closed with win_smb_admin_share.yml), 0 alerts on 71 normal events. These are replayed, synthetic events, not live attacks. Method and limits: [docs/sigma_and_coverage.md](docs/sigma_and_coverage.md). Coverage table: [docs/coverage.md](docs/coverage.md).
 
 ## Optional SIEM
 

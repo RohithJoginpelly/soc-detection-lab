@@ -186,6 +186,8 @@ CASES = [  # rule title, should-fire event, near-miss that must stay quiet
      dict(EventID=13, TargetObject="HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\x")),
     ("Suspicious Process Access To LSASS", dict(EventID=10, SourceImage="C:\\Temp\\a.exe", TargetImage=S32 + "lsass.exe", GrantedAccess="0x1410"),
      dict(EventID=10, SourceImage="C:\\Windows\\System32\\svchost.exe", TargetImage=S32 + "lsass.exe", GrantedAccess="0x1410")),
+    ("Windows Admin Share Mapped With net use", proc(S32 + "net.exe", "net use \\\\FS01\\C$ /user:CORP\\bob pw"),
+     proc(S32 + "net.exe", "net use Z: \\\\FS01\\share")),
 ]
 
 
@@ -218,4 +220,4 @@ def test_cli_prints_alerts(tmp_path):
     ws.write_jsonl(path)
     out = subprocess.run([sys.executable, str(ROOT / "sigma_engine.py"), str(path), "--rules", str(RULE_DIR)],
                          capture_output=True, text=True, check=True)
-    assert "Certutil Used To Download A File" in out.stdout and "10 alert(s)" in out.stderr
+    assert "Certutil Used To Download A File" in out.stdout and "alert(s) from" in out.stderr

@@ -9,12 +9,12 @@ Generated 2026-12-07 by `coverage.py`.
 | Measure | Result |
 |---|---|
 | Windows attack steps replayed | 11 |
-| Steps with an alert | 10 |
-| Steps missed | 1 |
+| Steps with an alert | 11 |
+| Steps missed | 0 |
 | Normal events replayed | 71 |
 | Alerts on normal events (false positives) | 0 |
-| Sigma rules loaded | 10 |
-| Techniques in the Navigator layer | 20 (19 detected) |
+| Sigma rules loaded | 11 |
+| Techniques in the Navigator layer | 20 (20 detected) |
 
 Zero false positives is expected here: the normal-activity set is small and was written alongside the rules. Treat it as a regression check, not proof of production accuracy.
 
@@ -22,8 +22,8 @@ Zero false positives is expected here: the normal-activity set is small and was 
 
 | Technique | Name | Status | Rules | Source |
 |---|---|---|---|---|
-| T1021.002 | Remote Services: SMB/Windows Admin Shares | **GAP: replayed, no alert** | - | Windows Sysmon replay |
 | T1003.001 | OS Credential Dumping: LSASS Memory | Detected | Suspicious Process Access To LSASS | Windows Sysmon replay |
+| T1021.002 | Remote Services: SMB/Windows Admin Shares | Detected | Windows Admin Share Mapped With net use | Windows Sysmon replay |
 | T1053 | Scheduled Task/Job | Detected | new_user_then_cron, suspicious_sudo | Linux/web logs (detect.py) |
 | T1053.005 | Scheduled Task/Job: Scheduled Task | Detected | Scheduled Task Created With schtasks | Windows Sysmon replay |
 | T1059.001 | Command and Scripting Interpreter: PowerShell | Detected | PowerShell Encoded Command | Windows Sysmon replay |
@@ -42,7 +42,3 @@ Zero false positives is expected here: the normal-activity set is small and was 
 | T1562.001 | Impair Defenses: Disable or Modify Tools | Detected | Defender Real-Time Protection Disabled Via PowerShell | Windows Sysmon replay |
 | T1595 | Active Scanning | Detected | scanner_ua | Linux/web logs (detect.py) |
 | T1595.003 | Active Scanning: Wordlist Scanning | Detected | 404_burst | Linux/web logs (detect.py) |
-
-## Gaps to close
-
-- **T1021.002** Remote Services: SMB/Windows Admin Shares: write a Sigma rule, add its positive and negative test, then rerun `python3 coverage.py`.
