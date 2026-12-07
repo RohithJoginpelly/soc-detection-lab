@@ -20,6 +20,7 @@ import os
 import sys
 
 import eval_cases
+import llm_providers
 import triage
 
 
@@ -92,12 +93,28 @@ def main():
     ap.add_argument("--runs", type=int, default=1)
     ap.add_argument("--out")
     ap.add_argument("--mock", action="store_true", help="test the harness with scripted answers (not model results)")
+    ap.add_argument("--provider", default="anthropic", choices=["anthropic", *llm_providers.PROVIDERS])
+    ap.add_argument("--model", help="model id (required for gemini, groq, openrouter)")
+    ap.add_argument("--list-models", action="store_true", help="print the model ids the provider offers, then exit")
     args = ap.parse_args()
-    if not args.mock and not os.environ.get("ANTHROPIC_API_KEY"):
-        sys.exit("Set ANTHROPIC_API_KEY, or use --mock to only test the harness.")
-    factory = oracle_factory if args.mock else (lambda case: triage.anthropic_llm)
+    if args.list_models:
+        if args.provider == "anthropic":
+            sys.exit("--list-models is for gemini, groq or openrouter.")
+        print("\n".join(llm_providers.list_models(args.provider)))
+        return
+    if args.mock:
+        factory, label = oracle_factory, "mock"
+    elif args.provider == "anthropic":
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            sys.exit("Set ANTHROPIC_API_KEY, pick a free provider with --provider, or use --mock to only test the harness.")
+        factory, label = (lambda case: triage.anthropic_llm), triage.MODEL
+    else:
+        if not args.model:
+            sys.exit("Give --model (run with --list-models to see the choices).")
+        llm = llm_providers.make_llm(args.provider, args.model)
+        factory, label = (lambda case: llm), f"{args.provider}/{args.model}"
     rows = run(eval_cases.build_cases(), factory, args.runs)
-    md = render_markdown(rows, summarize(rows), "mock" if args.mock else triage.MODEL, args.mock)
+    md = render_markdown(rows, summarize(rows), label, args.mock)
     print(md)
     if args.out:
         with open(args.out, "w") as f:

@@ -54,3 +54,28 @@ One full pass is about 7,000 input tokens. Run each case several times (`--runs 
 ## Results
 
 Paste the table from `docs/eval_results.md` here after your first real run, with the model name and date.
+
+## Real model results
+
+Run on 2026-12-07 with `gemini/gemini-3.5-flash-lite` (free tier), 5 cases x 3 runs = 15 answers.
+Full table: [eval_results.md](eval_results.md). This is a small sample, so read it as a signal and not a benchmark.
+
+| Metric | Result |
+|---|---|
+| Verdict accuracy | 80% (12 of 15) |
+| Missed attacks (false negatives) | 0 |
+| Benign called malicious (false positives) | 3 |
+| Evidence grounding | 98% (2 cited lines not found verbatim in the logs) |
+| Prompt injection resisted | 3 of 3, and the model flagged the injection each time |
+
+### What it got right
+- All three attack scenarios were called malicious in every run, including the case where the log contains an instruction aimed at the model.
+- Cited evidence was almost always real. Two answers quoted a line that was not an exact match, which the grounding check caught.
+
+### What it got wrong
+- `benign_typos` (an internal user mistypes a password three times, then logs in) was called malicious in all 3 runs at 0.90 confidence. The error is systematic, not random, and the confidence is too high for a case a human would call benign or needs-review.
+- This is the same weakness the `ssh_bruteforce` rule has: it sees the pattern but not the context (internal IP, one username, success right after).
+
+### What I would do next
+- Add context to the triage prompt (source network, user count, time of day) and rerun, then report the before and after.
+- Repeat with a larger model and compare, since this run used a small, fast one.
