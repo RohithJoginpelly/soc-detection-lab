@@ -1,5 +1,8 @@
 # SOC Detection Lab
 
+![ATT&CK Navigator coverage map of replayed attacks](docs/images/navigator.png)
+
+
 A hands-on Security Operations Center (SOC) lab for practicing **attack detection, log analysis and incident investigation**, with an **LLM-assisted triage analyst** that produces incident reports.
 
 It generates realistic synthetic logs containing two hidden multi-stage intrusions, detects them with MITRE ATT&CK-mapped rules, and uses an AI model to build an evidence-backed incident report. Everything is synthetic (RFC 5737 documentation IPs): no real systems or data are involved.
