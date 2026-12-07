@@ -38,7 +38,10 @@ generate_logs.py ──► sample_logs/ (auth.log, web_access.log)
 | `ssh_bruteforce` | 10+ failed logins from one IP within 10 minutes (spray if 4+ usernames) | High | T1110 |
 | `ssh_success_after_bruteforce` | Successful login from an IP after a brute-force burst | Critical | T1078 |
 | `suspicious_sudo` | Privileged account creation, cron changes, payload downloads | High | T1136, T1053, T1105 |
+| `new_user_then_cron` | Correlation: a new account gets a scheduled job within 5 minutes | High | T1136, T1053 |
+| `slow_spray` | 4+ distinct usernames from one IP within 30 minutes, below the brute-force threshold | Medium | T1110.003 |
 | `scanner_ua` | Known scanner User-Agents (Nikto, sqlmap, etc.) | Medium | T1595 |
+| `404_burst` | 5+ different missing pages from one IP within 10 seconds, whatever the User-Agent | Medium | T1595.003 |
 | `sqli_attempt` | SQL injection patterns in URLs | High | T1190 |
 | `webshell` | Upload followed by command execution via uploaded script | Critical | T1505.003 |
 
@@ -70,6 +73,29 @@ pip install pytest
 pytest
 ```
 
+## AI triage evaluation
+
+`triage.py` returns a validated JSON verdict and checks that every log line the model cites really exists, so invented evidence is caught. `evaluate.py` scores it on 5 ground-truth cases, including a false-positive alert, an ambiguous admin change and a prompt-injection attack.
+
+```bash
+python3 evaluate.py --mock                                # harness check, not model results
+python3 evaluate.py --runs 3 --out docs/eval_results.md   # real run (needs ANTHROPIC_API_KEY)
+```
+
+Method, metrics and limitations: [docs/ai_evaluation.md](docs/ai_evaluation.md). Results table: see that file after your first run.
+
+## Windows detections (Sigma) and coverage
+
+10 Sigma rules in `rules/sigma/` run over Sysmon-style events with a small engine (`sigma_engine.py`), so everything works on a laptop with 2 GB of RAM, and the rules convert to Elastic, Splunk and others with sigma-cli. A labelled synthetic intrusion (`windows_scenario.py`) is replayed through the rules and `coverage.py` writes a coverage table and an ATT&CK Navigator layer.
+
+```bash
+pip install -r requirements-dev.txt
+python3 windows_scenario.py events.jsonl && python3 sigma_engine.py events.jsonl
+python3 coverage.py     # docs/coverage.md and docs/attack_navigator_layer.json
+```
+
+Current result: 10 of 11 replayed Windows attack steps detected, 1 deliberate gap (T1021.002), 0 alerts on 71 normal events. These are replayed, synthetic events, not live attacks. Method and limits: [docs/sigma_and_coverage.md](docs/sigma_and_coverage.md). Coverage table: [docs/coverage.md](docs/coverage.md).
+
 ## Optional SIEM
 
 `docker-compose.yml` starts Elasticsearch and Kibana on localhost for hands-on searching and dashboards. Security is disabled for lab convenience: never expose it beyond localhost.
@@ -87,11 +113,13 @@ See [docs/incident_report_template.md](docs/incident_report_template.md) for the
 - [Incident 01: web01 intrusion](docs/reports/01-web01-intrusion.md)
 ## Roadmap
 
+- [x] Detection coverage table and ATT&CK Navigator layer (replay-based)
+- [x] Measured AI triage: structured output, evidence grounding and an evaluation harness
 - [ ] Ship logs to Elastic/Kibana with Filebeat and build a dashboard
-- [ ] Add Windows event and Sysmon log scenarios
+- [x] Windows Sysmon scenario (synthetic, labelled) and an EVTX-to-JSON converter for public datasets
 - [ ] Add Wazuh, Zeek and Suricata telemetry
-- [ ] Purple-team coverage table using Atomic Red Team on isolated VMs
-- [ ] Sigma rule export
+- [ ] Live purple-team runs with Atomic Red Team on isolated VMs (needs a machine with 4 GB+ RAM)
+- [x] Sigma rules with a tested engine, validated by pySigma and convertible with sigma-cli
 
 ## Ethics and safety
 

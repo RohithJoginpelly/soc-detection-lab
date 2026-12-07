@@ -1,0 +1,206 @@
+{
+  "name": "SOC Detection Lab coverage",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques replayed through the lab's detections. Green: alert fired. Red: attack replayed but no rule alerted.",
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1021.002",
+      "score": 0,
+      "color": "#d1495b",
+      "comment": "Gap | rules: none | Windows Sysmon replay",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1003.001",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: Suspicious Process Access To LSASS | Windows Sysmon replay",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1053",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: new_user_then_cron, suspicious_sudo | Linux/web logs (detect.py)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: Scheduled Task Created With schtasks | Windows Sysmon replay",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: PowerShell Encoded Command | Windows Sysmon replay",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1070.001",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: Windows Event Log Cleared With wevtutil | Windows Sysmon replay",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1078",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: ssh_success_after_bruteforce | Linux/web logs (detect.py)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: Account Added To Local Administrators Group | Windows Sysmon replay",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: Certutil Used To Download A File, suspicious_sudo | Linux/web logs (detect.py); Windows Sysmon replay",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1110",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: ssh_bruteforce | Linux/web logs (detect.py)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1110.003",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: slow_spray | Linux/web logs (detect.py)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1136",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: new_user_then_cron, suspicious_sudo | Linux/web logs (detect.py)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: Local User Account Added With net.exe | Windows Sysmon replay",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1190",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: sqli_attempt | Linux/web logs (detect.py)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1204.002",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: Office Application Spawns Command Shell | Windows Sysmon replay",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1505.003",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: webshell | Linux/web logs (detect.py)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: Registry Run Key Value Set | Windows Sysmon replay",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1562.001",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: Defender Real-Time Protection Disabled Via PowerShell | Windows Sysmon replay",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1595",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: scanner_ua | Linux/web logs (detect.py)",
+      "enabled": true,
+      "showSubtechniques": false
+    },
+    {
+      "techniqueID": "T1595.003",
+      "score": 100,
+      "color": "#3fa34d",
+      "comment": "Detected | rules: 404_burst | Linux/web logs (detect.py)",
+      "enabled": true,
+      "showSubtechniques": false
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#d1495b",
+      "#3fa34d"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Detected (replay-verified)",
+      "color": "#3fa34d"
+    },
+    {
+      "label": "Gap (replayed, no alert)",
+      "color": "#d1495b"
+    }
+  ],
+  "metadata": [],
+  "links": [],
+  "showTacticRowBackground": false,
+  "tacticRowBackground": "#dddddd",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}

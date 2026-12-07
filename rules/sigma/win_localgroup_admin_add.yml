@@ -1,0 +1,26 @@
+title: Account Added To Local Administrators Group
+id: ddad913c-56ff-4430-ae12-6b82c2f0e6fc
+status: experimental
+description: net localgroup administrators with /add, giving an account full control of the host.
+author: Rohith Joginpelly
+date: 2026-12-07
+tags:
+  - attack.privilege_escalation
+  - attack.t1098
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+  selection_cmd:
+    CommandLine|contains|all:
+      - 'localgroup'
+      - 'administrators'
+      - '/add'
+  condition: selection_image and selection_cmd
+falsepositives:
+  - Planned administrator onboarding
+level: high

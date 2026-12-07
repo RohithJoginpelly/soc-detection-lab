@@ -1,0 +1,23 @@
+title: Windows Event Log Cleared With wevtutil
+id: 26ddd980-e780-462b-aeac-a61d805e68ba
+status: experimental
+description: wevtutil used to clear an event log, a way to remove evidence. Querying logs does not match.
+author: Rohith Joginpelly
+date: 2026-12-07
+tags:
+  - attack.defense_evasion
+  - attack.t1070.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\wevtutil.exe'
+  selection_clear:
+    CommandLine|contains:
+      - ' cl '
+      - ' clear-log '
+  condition: selection_image and selection_clear
+falsepositives:
+  - Administrators clearing logs during maintenance
+level: high

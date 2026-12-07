@@ -1,0 +1,21 @@
+title: Registry Run Key Value Set
+id: 3ac52fc9-9fd3-47c2-8631-3b35a0721bae
+status: experimental
+description: A value written under a Run or RunOnce registry key so a program starts at logon.
+author: Rohith Joginpelly
+date: 2026-12-07
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains:
+      - '\CurrentVersion\Run\'
+      - '\CurrentVersion\RunOnce\'
+  condition: selection
+falsepositives:
+  - Legitimate software registering itself to start at logon
+level: medium

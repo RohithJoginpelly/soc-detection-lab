@@ -1,0 +1,36 @@
+title: Suspicious Process Access To LSASS
+id: ae00012a-85ce-4eb0-8b4c-a2ef10ebf74d
+status: experimental
+description: A process opening lsass.exe with memory-read rights, the first step of credential dumping. Known system and Defender sources are filtered out by full path.
+author: Rohith Joginpelly
+date: 2026-12-07
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1f1fff'
+      - '0x1f3fff'
+      - '0x1fffff'
+  filter_system:
+    SourceImage:
+      - 'C:\Windows\System32\svchost.exe'
+      - 'C:\Windows\System32\csrss.exe'
+      - 'C:\Windows\System32\wininit.exe'
+      - 'C:\Windows\System32\wbem\WmiPrvSE.exe'
+  filter_defender:
+    SourceImage|startswith: 'C:\ProgramData\Microsoft\Windows Defender\Platform\'
+    SourceImage|endswith: '\MsMpEng.exe'
+  condition: selection and not 1 of filter_*
+falsepositives:
+  - Other security products and backup agents that read LSASS; add their full paths to the filters
+level: high

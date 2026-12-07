@@ -1,0 +1,25 @@
+title: Certutil Used To Download A File
+id: 271d17cc-fbc1-40e7-a904-ae37de67d803
+status: experimental
+description: certutil.exe fetching content from a URL, a living-off-the-land way to bring tools onto a host.
+author: Rohith Joginpelly
+date: 2026-12-07
+tags:
+  - attack.command_and_control
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\certutil.exe'
+  selection_cli:
+    CommandLine|contains:
+      - '-urlcache'
+      - '/urlcache'
+  selection_url:
+    CommandLine|contains: 'http'
+  condition: selection_image and selection_cli and selection_url
+falsepositives:
+  - Rare administrative use of certutil to fetch certificates or revocation lists
+level: high

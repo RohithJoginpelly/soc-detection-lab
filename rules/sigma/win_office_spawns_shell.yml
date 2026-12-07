@@ -1,0 +1,30 @@
+title: Office Application Spawns Command Shell
+id: 62e2adbb-a237-43b2-8148-04f5d356580f
+status: experimental
+description: Word, Excel or PowerPoint starting a command interpreter, a common result of a malicious macro or document.
+author: Rohith Joginpelly
+date: 2026-12-07
+tags:
+  - attack.execution
+  - attack.t1204.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+      - '\winword.exe'
+      - '\excel.exe'
+      - '\powerpnt.exe'
+  selection_child:
+    Image|endswith:
+      - '\cmd.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '\wscript.exe'
+      - '\cscript.exe'
+      - '\mshta.exe'
+  condition: selection_parent and selection_child
+falsepositives:
+  - Business documents with macros that legitimately launch scripts
+level: high

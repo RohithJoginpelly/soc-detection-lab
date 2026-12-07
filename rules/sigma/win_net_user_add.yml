@@ -1,0 +1,25 @@
+title: Local User Account Added With net.exe
+id: 1b043b21-901b-4d00-93aa-dcb33a46fb6c
+status: experimental
+description: A local account created with net user /add. Listing users with net user alone does not match.
+author: Rohith Joginpelly
+date: 2026-12-07
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+  selection_cmd:
+    CommandLine|contains|all:
+      - ' user '
+      - ' /add'
+  condition: selection_image and selection_cmd
+falsepositives:
+  - Administrators or provisioning scripts creating local accounts
+level: high

@@ -1,0 +1,21 @@
+title: Scheduled Task Created With schtasks
+id: 4146664a-019e-4996-a3de-acab76cc499f
+status: experimental
+description: A new scheduled task created from the command line, a common persistence method.
+author: Rohith Joginpelly
+date: 2026-12-07
+tags:
+  - attack.persistence
+  - attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_image:
+    Image|endswith: '\schtasks.exe'
+  selection_create:
+    CommandLine|contains: '/create'
+  condition: selection_image and selection_create
+falsepositives:
+  - Software installers and administrators creating legitimate tasks
+level: medium
