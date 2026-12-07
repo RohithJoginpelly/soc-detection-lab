@@ -1,6 +1,6 @@
 # SOC Detection Lab
 
-![ATT&CK Navigator coverage map of replayed attacks](home/pictures/screenshorts/navigator.png)
+![ATT&CK Navigator coverage map of replayed attacks](docs/images/navigator.png)
 
 
 A hands-on Security Operations Center (SOC) lab for practicing **attack detection, log analysis and incident investigation**, with an **LLM-assisted triage analyst** that produces incident reports.
