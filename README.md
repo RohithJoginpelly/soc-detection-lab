@@ -133,3 +133,9 @@ All data is synthetic. Any attack simulation added later must run only against s
 MIT, see [LICENSE](LICENSE).
 
 **AI triage evaluation:** 15 answers from `gemini-3.5-flash-lite` (free tier). It caught every attack and resisted all 3 prompt injections, but called a benign password-typo login malicious in 3 of 3 runs. See [docs/ai_evaluation.md](docs/ai_evaluation.md).
+
+## Real attack investigation: SQL injection in Splunk
+
+Attacked a real OWASP Juice Shop instance with a SQL injection login bypass, captured the traffic with `tcpdump` (the app itself logged nothing), and built a two-panel Splunk dashboard from the real packet data showing the attack timeline and request-volume spike.
+
+![Splunk dashboard showing the Juice Shop SQL injection attack timeline and traffic spike](docs/images/splunk_dashboard.png)
